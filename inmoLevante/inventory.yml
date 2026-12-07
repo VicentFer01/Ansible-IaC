@@ -1,0 +1,12 @@
+all:
+  children:
+    inmolevante:
+      children:
+        infraestructura:
+          hosts:
+            dns:
+            ftp:
+        aplicaciones:
+          hosts:
+            web:
+            db:

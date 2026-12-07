@@ -1,0 +1,58 @@
+name: inmolevante
+
+services:
+  master:
+    build: .
+    image: nodo-ansible
+    container_name: master
+    hostname: master
+    volumes:
+      - home-master:/home/ubuntu
+      - ./inmoLevante:/home/ubuntu/inmoLevante
+    networks:
+      - inmolevante-net
+
+  dns-dhcp:
+    build: .
+    image: nodo-ansible
+    container_name: dns-dhcp
+    hostname: dns-dhcp
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - inmolevante-net
+
+  web:
+    build: .
+    image: nodo-ansible
+    container_name: web
+    hostname: web
+    ports:
+      - "8080:80"
+    networks:
+      - inmolevante-net
+
+  db:
+    build: .
+    image: nodo-ansible
+    container_name: db
+    hostname: db
+    networks:
+      - inmolevante-net
+
+  ftp:
+    build: .
+    image: nodo-ansible
+    container_name: ftp
+    hostname: ftp
+    ports:
+      - "2121:21"
+    networks:
+      - inmolevante-net
+
+networks:
+  inmolevante-net:
+    driver: bridge
+
+volumes:
+  home-master:
