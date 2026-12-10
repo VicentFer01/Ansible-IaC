@@ -12,13 +12,11 @@ services:
     networks:
       - inmolevante-net
 
-  dns-dhcp:
+  dns:
     build: .
     image: nodo-ansible
-    container_name: dns-dhcp
-    hostname: dns-dhcp
-    cap_add:
-      - NET_ADMIN
+    container_name: dns
+    hostname: dns
     networks:
       - inmolevante-net
 
