@@ -9,6 +9,7 @@
     name: "{{ item.nombre }}"
     comment: "{{ item.comentario }}"
     password: "{{ ftp_password_usuarios | password_hash('sha512') }}"
+    update_password: on_create
     shell: /bin/bash
     create_home: true
     state: present

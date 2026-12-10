@@ -4,8 +4,8 @@ services:
   master:
     build:
       context: .
-      dockerfile: Dockerfile.master
-    image: inmolevante-master
+      dockerfile: Dockerfile.gestion
+    image: inmolevante-gestion
     container_name: master
     hostname: master
     volumes:
@@ -17,8 +17,8 @@ services:
   dns:
     build:
       context: .
-      dockerfile: Dockerfile.node
-    image: inmolevante-node
+      dockerfile: Dockerfile.nodo
+    image: inmolevante-nodo
     container_name: dns
     hostname: dns
     cap_add:
@@ -29,8 +29,8 @@ services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile.node
-    image: inmolevante-node
+      dockerfile: Dockerfile.nodo
+    image: inmolevante-nodo
     container_name: web
     hostname: web
     ports:
@@ -41,8 +41,8 @@ services:
   db:
     build:
       context: .
-      dockerfile: Dockerfile.node
-    image: inmolevante-node
+      dockerfile: Dockerfile.nodo
+    image: inmolevante-nodo
     container_name: db
     hostname: db
     networks:
@@ -51,8 +51,8 @@ services:
   ftp:
     build:
       context: .
-      dockerfile: Dockerfile.node
-    image: inmolevante-node
+      dockerfile: Dockerfile.nodo
+    image: inmolevante-nodo
     container_name: ftp
     hostname: ftp
     ports:
