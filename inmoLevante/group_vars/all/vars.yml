@@ -1,0 +1,19 @@
+---
+empresa_nombre: "InmoLevante S.L."
+empresa_dominio: "inmolevante.local"
+admin_email: "admin@inmolevante.local"
+zona_horaria: "Europe/Madrid"
+
+paquetes_base:
+  - curl
+  - vim
+  - net-tools
+  - tree
+
+agentes_comerciales:
+  - nombre: "laura"
+    comentario: "Laura Garcia - Agente Comercial"
+  - nombre: "carlos"
+    comentario: "Carlos Ruiz - Tasador"
+
+ftp_password_usuarios: "{{ vault_ftp_users_password }}"

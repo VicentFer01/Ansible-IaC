@@ -2,8 +2,10 @@ name: inmolevante
 
 services:
   master:
-    build: .
-    image: nodo-ansible
+    build:
+      context: .
+      dockerfile: Dockerfile.master
+    image: inmolevante-master
     container_name: master
     hostname: master
     volumes:
@@ -13,16 +15,22 @@ services:
       - inmolevante-net
 
   dns:
-    build: .
-    image: nodo-ansible
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    image: inmolevante-node
     container_name: dns
     hostname: dns
+    cap_add:
+      - NET_ADMIN
     networks:
       - inmolevante-net
 
   web:
-    build: .
-    image: nodo-ansible
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    image: inmolevante-node
     container_name: web
     hostname: web
     ports:
@@ -31,16 +39,20 @@ services:
       - inmolevante-net
 
   db:
-    build: .
-    image: nodo-ansible
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    image: inmolevante-node
     container_name: db
     hostname: db
     networks:
       - inmolevante-net
 
   ftp:
-    build: .
-    image: nodo-ansible
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    image: inmolevante-node
     container_name: ftp
     hostname: ftp
     ports:

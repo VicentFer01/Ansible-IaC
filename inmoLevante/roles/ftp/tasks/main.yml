@@ -1,0 +1,36 @@
+---
+- name: Instalar servidor FTP vsftpd
+  ansible.builtin.apt:
+    name: vsftpd
+    state: present
+
+- name: Crear usuarios para agentes comerciales
+  ansible.builtin.user:
+    name: "{{ item.nombre }}"
+    comment: "{{ item.comentario }}"
+    password: "{{ ftp_password_usuarios | password_hash('sha512') }}"
+    shell: /bin/bash
+    create_home: true
+    state: present
+  loop: "{{ agentes_comerciales }}"
+
+- name: Crear carpeta de documentos en el directorio personal de cada agente
+  ansible.builtin.file:
+    path: "/home/{{ item.nombre }}/documentos"
+    state: directory
+    owner: "{{ item.nombre }}"
+    group: "{{ item.nombre }}"
+    mode: "0755"
+  loop: "{{ agentes_comerciales }}"
+
+- name: Desplegar configuración de vsftpd
+  ansible.builtin.template:
+    src: vsftpd.conf.j2
+    dest: /etc/vsftpd.conf
+    mode: "0644"
+  notify: Reiniciar vsftpd
+
+- name: Asegurar servicio vsftpd iniciado
+  ansible.builtin.service:
+    name: vsftpd
+    state: started

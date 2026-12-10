@@ -1,0 +1,34 @@
+---
+- name: Configuración base común en toda la infraestructura
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Despliegue de servicios de red y transferencia
+  hosts: infraestructura
+  become: true
+  tasks:
+    - name: Aplicar rol DNS autoritativo
+      ansible.builtin.include_role:
+        name: dns
+      when: inventory_hostname == 'dns'
+
+    - name: Aplicar rol FTP para agentes comerciales
+      ansible.builtin.include_role:
+        name: ftp
+      when: inventory_hostname == 'ftp'
+
+- name: Despliegue de servicios de aplicación
+  hosts: aplicaciones
+  become: true
+  tasks:
+    - name: Aplicar rol de servidor Web (Apache)
+      ansible.builtin.include_role:
+        name: web
+      when: inventory_hostname == 'web'
+
+    - name: Aplicar rol de base de datos (MariaDB)
+      ansible.builtin.include_role:
+        name: db
+      when: inventory_hostname == 'db'

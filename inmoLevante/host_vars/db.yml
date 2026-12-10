@@ -1,0 +1,4 @@
+db_nombre: "inmolevante_db"
+db_usuario: "inmo_user"
+db_root_pass: "{{ vault_db_root_password }}"
+db_user_pass: "{{ vault_db_app_password }}"

@@ -1,0 +1,13 @@
+$TTL 604800
+@   IN  SOA ns1.{{ dns_zona }}. admin.{{ dns_zona }}. (
+            {{ dns_serial }} ; Serial
+            604800         ; Refresh
+            86400          ; Retry
+            2419200        ; Expire
+            604800 )       ; Negative Cache TTL
+;
+@   IN  NS  ns1.{{ dns_zona }}.
+ns1 IN  A   {{ hostvars['dns']['ansible_facts']['default_ipv4']['address'] }}
+web IN  A   {{ hostvars['web']['ansible_facts']['default_ipv4']['address'] }}
+db  IN  A   {{ hostvars['db']['ansible_facts']['default_ipv4']['address'] }}
+ftp IN  A   {{ hostvars['ftp']['ansible_facts']['default_ipv4']['address'] }}

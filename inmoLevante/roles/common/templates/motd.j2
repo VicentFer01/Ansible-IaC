@@ -1,0 +1,6 @@
+====================================================================
+  Bienvenido a {{ empresa_nombre }} ({{ empresa_dominio }})
+  Servidor: {{ ansible_facts['hostname'] }} | IP: {{ ansible_facts['default_ipv4']['address'] }}
+  Sistema Operativo: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
+  Administración: {{ admin_email }}
+====================================================================

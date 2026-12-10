@@ -1,0 +1,34 @@
+---
+- name: Instalar MariaDB y dependencias Python
+  ansible.builtin.apt:
+    name:
+      - mariadb-server
+      - python3-pymysql
+    state: present
+
+- name: Configurar escucha de red en MariaDB
+  ansible.builtin.template:
+    src: 50-server.cnf.j2
+    dest: /etc/mysql/mariadb.conf.d/50-server.cnf
+    mode: "0644"
+  notify: Reiniciar mariadb
+
+- name: Asegurar servicio mariadb iniciado
+  ansible.builtin.service:
+    name: mariadb
+    state: started
+
+- name: Crear base de datos corporativa de InmoLevante
+  community.mysql.mysql_db:
+    name: "{{ db_nombre }}"
+    state: present
+    login_unix_socket: /run/mysqld/mysqld.sock
+
+- name: Crear usuario de aplicación en MariaDB
+  community.mysql.mysql_user:
+    name: "{{ db_usuario }}"
+    password: "{{ db_user_pass }}"
+    host: "%"
+    priv: "{{ db_nombre }}.*:ALL"
+    state: present
+    login_unix_socket: /run/mysqld/mysqld.sock

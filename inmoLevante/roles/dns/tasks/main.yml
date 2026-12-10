@@ -1,0 +1,26 @@
+---
+- name: Instalar BIND9
+  ansible.builtin.apt:
+    name:
+      - bind9
+      - bind9-utils
+    state: present
+
+- name: Configurar zona local en named.conf.local
+  ansible.builtin.template:
+    src: named.conf.local.j2
+    dest: /etc/bind/named.conf.local
+    mode: "0644"
+  notify: Reiniciar named
+
+- name: Desplegar fichero de zona directa
+  ansible.builtin.template:
+    src: db.inmolevante.j2
+    dest: "/etc/bind/db.{{ dns_zona }}"
+    mode: "0644"
+  notify: Reiniciar named
+
+- name: Asegurar servicio named iniciado
+  ansible.builtin.service:
+    name: named
+    state: started

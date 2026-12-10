@@ -1,0 +1,3 @@
+web_puerto: 80
+web_document_root: "/var/www/inmolevante"
+web_server_admin: "webmaster@inmolevante.local"

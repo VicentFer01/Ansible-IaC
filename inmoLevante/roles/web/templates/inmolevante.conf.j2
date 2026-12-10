@@ -1,0 +1,13 @@
+<VirtualHost *:{{ web_puerto }}>
+    ServerAdmin {{ web_server_admin }}
+    ServerName www.{{ empresa_dominio }}
+    DocumentRoot {{ web_document_root }}
+
+    <Directory {{ web_document_root }}>
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>

@@ -1,0 +1,4 @@
+zone "{{ dns_zona }}" {
+    type master;
+    file "/etc/bind/db.{{ dns_zona }}";
+};
